@@ -1,0 +1,99 @@
+.home__header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  /* padding-top: 1rem; */
+  padding: 1rem 2rem 0 2rem;
+  /* border-top: 1px solid #000000; */
+}
+
+.logo {.logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+}
+
+.home__header div {
+  display: flex;
+  gap: 2rem;
+}
+
+.home__header div a {
+  text-decoration: none;
+  padding: 0px 10px 0px 10px;
+  align-self: center;
+}
+
+.home__header div a:last-child {
+  padding: 6px 10px 6px 10px;
+  color: white;
+  background-color: #005b00;
+  border: 1px thick black;
+  border-radius: 10px;
+}
+
+
+.home__footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  /* padding-top: 1rem; */
+  padding: 1rem 3rem 0 3rem;
+  /* border-top: 1px solid #000000; */
+}
+
+.home__footer div {
+  display: flex;
+  gap: 2.75rem;
+}
+
+.home__footer div a {
+  text-decoration: none;
+}
+
+/* Keep link text on one line everywhere */
+.home__header div a,
+.home__footer div a {
+  white-space: nowrap;
+}
+
+/* Phone layout */
+@media (max-width: 600px) {
+  .home__header {
+    flex-wrap: wrap;
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .home__header div {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .home__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .home__footer div {
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+}
+
+/* .home__footer p {
+  margin: 0;
+  align-items: flex-start;
+}
+
+.home__footer a {
+  margin: 0;
+  align-items: flex-end;
+} */

@@ -1,1 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+
+body {
+    font-family: 'DM Serif Display', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+
+@media (max-width: 600px) {
+    body{
+        font-size: 0.8rem;
+    }
+}
+
 /* You can add global styles to this file, and also import other style files */
+.brand-color-background {
+    background-color: #005b00;
+}
+
+.brand-color-font {
+    color: #005b00;
+}
