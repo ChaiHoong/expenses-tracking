@@ -10,11 +10,10 @@
   /* border-top: 1px solid #000000; */
 }
 
-.logo {.logo {
+.logo {
   display: flex;
   flex-direction: row;
   align-items: center;
-}
 }
 
 .home__header div {
