@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import {  DecimalPipe, formatDate, formatNumber } from '@angular/common';
+import { DecimalPipe, formatDate, formatNumber } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Decimal } from 'decimal.js'
 import { NgxCurrency, NgxCurrencyInputMode } from '@dintecom/ngx-currency';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -11,14 +12,15 @@ import { NgxCurrency, NgxCurrencyInputMode } from '@dintecom/ngx-currency';
   imports: [
     DecimalPipe,
     FormsModule,
-    NgxCurrency
+    NgxCurrency,
+    RouterLink
   ]
 })
 export class HomeComponent {
   title = 'MoneyTrack';
   // Current month name, e.g. "December"
   month: string = formatDate(new Date(), 'MMMM', 'en-US');
-  budget = 3000;
+  budget = 2300;
   // sum = 0;
   spending1 = "659.20";
   spending2 = "80.37";
@@ -48,7 +50,7 @@ export class HomeComponent {
     this.budgetText = this.format(this.budget);
     (event.target as HTMLInputElement).value = this.budgetText;
   }
-  
+
   onAmountKeydown(event: KeyboardEvent, field: 'spending1' | 'spending2' | 'spending3' | 'spending4') {
     if (!/^[0-9]$/.test(event.key)) return;
     const input = event.target as HTMLInputElement;
@@ -85,7 +87,7 @@ export class HomeComponent {
 
   get percentUsed(): number {
     const budget = Number(this.budget) || 0
-    return budget > 0 ? Math.min((Number(this.calculateSum()) / budget *100), 999): 0;
+    return budget > 0 ? Math.min((Number(this.calculateSum()) / budget * 100), 999) : 0;
   }
 
   get sum(): string {

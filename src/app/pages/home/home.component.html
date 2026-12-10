@@ -1,82 +1,80 @@
 <main class="home">
   <header class="home__header">
     <!-- <h1>{{ title }} Tracker</h1> -->
-    <a href="#" class = "logo">
+    <a href="#" class="logo">
       <img src="logo-only.png" alt="MoneyTrack logo" height="30">
-      <img src="logo.png" alt="MoneyTrack logo" height="30">
+      <img src="logo.png" alt="MoneyTrack logo" height="30" class="d-none d-md-block">
     </a>
     <div>
-      <a class = "brand-color-font"href="#">Features</a>
-      <a class = "brand-color-font" href="#">Pricing</a>
-      <a class = "brand-color-font" href="#">Log In</a>
-      <a class = "brand-color-font" href="#">Get started free</a>
+      <a class="brand-color-font d-none d-md-inline" href="#">Features</a>
+      <a class="brand-color-font d-none d-md-inline" href="#">Pricing</a>
+      <a class="brand-color-font" routerLink="/login">Log In</a>
+      <a class="brand-color-font" href="#">Get started free</a>
     </div>
     <!-- <p>Track where your money goes.</p> -->
   </header>
 
-  <section class = "home__main py-5" aria-label="Main">
-    <div class="container-fluid px-5">
+  <section class="home__main py-5" aria-label="Main">
+    <div class="container-fluid px-0">
       <div class="row g-5">
         <div class="col-lg-6">
           <span class="main-contrast">Built for Malaysian banks & e-wallets</span>
-          <p class="large-text fw-bold">Know where every ringgit goes.</p>
-          <p class="normal-text">Import your bank statements, snap your receipts, and see your monthly spending sorted by category — without typing every transaction.</p>
-          <div class ="home-main-button-layout main-button">
+          <p class="larger-text">Know where every ringgit goes.</p>
+          <p class="normal-text">Import your bank statements, snap your receipts, and see your monthly spending sorted
+            by category — without typing every transaction.</p>
+          <div class="home-main-button-layout main-button">
             <a class="main-contrast-button" href="#">Start tracking - it's free.</a>
             <a href="#">See how it works</a>
           </div>
         </div>
         <div class="col-lg-6">
-          <div class ="main-statistics-description description-text">
-            <p>Spent in {{month}}</p>
-            <p>Budget RM <input type="text" inputmode="numeric" [value]="budgetText" (input)="onBudgetInput($event)" (keyup)="onBudgetBlur($event)"></p>
-          </div>
-          <p class="large-text">RM {{sum}}</p>
-          <div class="progress" role="progressbar" [attr.aria-valuenow]="percentUsed"
-            aria-valuemin="0" aria-valuemax="100">
-            <div class ="progress-bar"
-              [class.bg-danger]="percentUsed >100"
-              [class.bg-warning]="percentUsed > 80 && percentUsed <=100"
-              [class.bg-success]="percentUsed <=80"
-              [style.width.%]="percentUsed">
-              {{  percentUsed | number: '1.0-0'  }}%
+          <div class="stats-card">
+            <div class="main-statistics-description description-text">
+              <p>Spent in {{month}}</p>
+              <p>Budget RM <input type="text" inputmode="numeric" [value]="budgetText" (input)="onBudgetInput($event)"
+                  (keyup)="onBudgetBlur($event)"></p>
             </div>
+            <p class="large-text">RM {{sum}}</p>
+            <div class="progress" role="progressbar" [attr.aria-valuenow]="percentUsed" aria-valuemin="0"
+              aria-valuemax="100">
+              <div class="progress-bar" [class.bg-danger]="percentUsed >100"
+                [class.bg-warning]="percentUsed > 80 && percentUsed <=100" [class.bg-success]="percentUsed <=80"
+                [style.width.%]="percentUsed">
+                {{ percentUsed | number: '1.0-0' }}%
+              </div>
+            </div>
+            <br>
+            <div class="main-statistics-categories">
+              <p>Food & drinks</p>
+              <p class="fw-bold">RM <input currencyMask [currencyMask]="currencyOptions"
+                  (keydown)="onAmountKeydown($event, 'spending1')" class="fw-bold" style="max-width:8vw;"
+                  [(ngModel)]="spending1"></p>
+            </div>
+
+            <div class="main-statistics-categories">
+              <p>Transport</p>
+              <p class="fw-bold">RM <input currencyMask [currencyMask]="currencyOptions"
+                  (keydown)="onAmountKeydown($event, 'spending2')" class="fw-bold" style="max-width:8vw;"
+                  [(ngModel)]="spending2"></p>
+            </div>
+
+            <div class="main-statistics-categories">
+              <p>Bills</p>
+              <p class="fw-bold">RM <input currencyMask [currencyMask]="currencyOptions"
+                  (keydown)="onAmountKeydown($event, 'spending3')" class="fw-bold" style="max-width:8vw;"
+                  [(ngModel)]="spending3"></p>
+            </div>
+
+            <div class="main-statistics-categories">
+              <p>Shopping</p>
+              <p class="fw-bold">RM <input currencyMask [currencyMask]="currencyOptions"
+                  (keydown)="onAmountKeydown($event, 'spending4')" class="fw-bold" style="max-width:8vw;"
+                  [(ngModel)]="spending4"></p>
+            </div>
+            <p class="main-statistics-description description-text">
+              Sample Data
+            </p>
           </div>
-          <br>
-          <div class="main-statistics-categories">
-            <p>Food & drinks</p>
-            <p class="fw-bold">RM <input currencyMask
-               [currencyMask]="currencyOptions"
-              (keydown)="onAmountKeydown($event, 'spending1')" 
-              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending1"></p>
-          </div>
-          
-          <div class="main-statistics-categories">
-            <p>Transport</p>
-            <p class="fw-bold">RM <input currencyMask
-               [currencyMask]="currencyOptions"
-              (keydown)="onAmountKeydown($event, 'spending2')" 
-              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending2"></p>
-          </div>
-          
-          <div class="main-statistics-categories">
-            <p>Bills</p>
-            <p class="fw-bold">RM <input currencyMask
-               [currencyMask]="currencyOptions"
-              (keydown)="onAmountKeydown($event, 'spending3')" 
-              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending3"></p>
-          </div>
-          
-          <div class="main-statistics-categories">
-            <p>Shopping</p>
-            <p class="fw-bold">RM <input currencyMask
-               [currencyMask]="currencyOptions"
-              (keydown)="onAmountKeydown($event, 'spending4')" 
-              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending4"></p>
-          </div>
-          <p class="main-statistics-description description-text">
-            Sample Data
-          </p>
         </div>
       </div>
     </div>
@@ -90,17 +88,19 @@
     </div> -->
   </section>
 
-  <section class="home__recent">
-    <h2>Recent expenses</h2>
-    <p>No expenses yet.</p>
+  <section class="home__features">
+    <div>
+      <p class="large-text">Less typing, more knowing</p>
+      <p>Lorem ipsum</p>
+    </div>
   </section>
 
   <footer class="home__footer">
     <p>© 2026 MoneyTrack</p>
     <div>
-      <a class = "brand-color-font"href="#">Privacy</a>
-      <a class = "brand-color-font" href="#">Terms</a>
-      <a class = "brand-color-font" href="#">Contact</a>
+      <a class="brand-color-font" href="#">Privacy</a>
+      <a class="brand-color-font" href="#">Terms</a>
+      <a class="brand-color-font" href="#">Contact</a>
     </div>
   </footer>
 </main>
