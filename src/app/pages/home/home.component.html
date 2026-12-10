@@ -14,15 +14,80 @@
     <!-- <p>Track where your money goes.</p> -->
   </header>
 
-  <section class="home__main" aria-label="Main">
-    <div class="card">
+  <section class = "home__main py-5" aria-label="Main">
+    <div class="container-fluid px-5">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <span class="main-contrast">Built for Malaysian banks & e-wallets</span>
+          <p class="large-text fw-bold">Know where every ringgit goes.</p>
+          <p class="normal-text">Import your bank statements, snap your receipts, and see your monthly spending sorted by category — without typing every transaction.</p>
+          <div class ="home-main-button-layout main-button">
+            <a class="main-contrast-button" href="#">Start tracking - it's free.</a>
+            <a href="#">See how it works</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class ="main-statistics-description description-text">
+            <p>Spent in {{month}}</p>
+            <p>Budget RM <input type="text" inputmode="numeric" [value]="budgetText" (input)="onBudgetInput($event)" (keyup)="onBudgetBlur($event)"></p>
+          </div>
+          <p class="large-text">RM {{sum}}</p>
+          <div class="progress" role="progressbar" [attr.aria-valuenow]="percentUsed"
+            aria-valuemin="0" aria-valuemax="100">
+            <div class ="progress-bar"
+              [class.bg-danger]="percentUsed >100"
+              [class.bg-warning]="percentUsed > 80 && percentUsed <=100"
+              [class.bg-success]="percentUsed <=80"
+              [style.width.%]="percentUsed">
+              {{  percentUsed | number: '1.0-0'  }}%
+            </div>
+          </div>
+          <br>
+          <div class="main-statistics-categories">
+            <p>Food & drinks</p>
+            <p class="fw-bold">RM <input currencyMask
+               [currencyMask]="currencyOptions"
+              (keydown)="onAmountKeydown($event, 'spending1')" 
+              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending1"></p>
+          </div>
+          
+          <div class="main-statistics-categories">
+            <p>Transport</p>
+            <p class="fw-bold">RM <input currencyMask
+               [currencyMask]="currencyOptions"
+              (keydown)="onAmountKeydown($event, 'spending2')" 
+              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending2"></p>
+          </div>
+          
+          <div class="main-statistics-categories">
+            <p>Bills</p>
+            <p class="fw-bold">RM <input currencyMask
+               [currencyMask]="currencyOptions"
+              (keydown)="onAmountKeydown($event, 'spending3')" 
+              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending3"></p>
+          </div>
+          
+          <div class="main-statistics-categories">
+            <p>Shopping</p>
+            <p class="fw-bold">RM <input currencyMask
+               [currencyMask]="currencyOptions"
+              (keydown)="onAmountKeydown($event, 'spending4')" 
+              class="fw-bold" style="max-width:8vw;" [(ngModel)]="spending4"></p>
+          </div>
+          <p class="main-statistics-description description-text">
+            Sample Data
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="card">
       <p class="card__label">This month</p>
       <p class="card__value">$0.00</p>
     </div>
     <div class="card">
       <p class="card__label">Transactions</p>
       <p class="card__value">0000</p>
-    </div>
+    </div> -->
   </section>
 
   <section class="home__recent">

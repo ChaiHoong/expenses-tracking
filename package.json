@@ -18,6 +18,10 @@
     "@angular/platform-browser": "^22.3.2",
     "@angular/platform-browser-dynamic": "^22.3.2",
     "@angular/router": "^22.3.2",
+    "@dintecom/ngx-currency": "22.0.0",
+    "bootstrap": "^5.3.9",
+    "decimal.js": "^10.6.0",
+    "moment": "^2.31.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
