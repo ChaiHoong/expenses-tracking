@@ -11,22 +11,15 @@ body {
     --page-max: 95vw;
     --page-pad: 1rem;
 }
-/* .larger-text {
-    font-size: 4.5rem;
-    font-family: 'DM Serif Display';
-    font-weight: 600;
-    line-height: 1.1;
-} */
 
-/* .large-text {
-    font-size: 4rem;
+input.brand-font {
     font-family: 'DM Serif Display';
-    font-weight: 600;
-} */
+}
 
-/* .normal-text {
-    font-size: 1.8rem;
-} */
+input.brand-font::placeholder {
+    font-family: 'Figtree';
+}
+
 .larger-text {
     font-size: clamp(2.25rem, 8vw, 4.5rem);
     font-family: 'DM Serif Display';
@@ -75,4 +68,8 @@ body {
 
 .brand-color-font {
     color: #005b00;
+}
+
+.cursor-pointer {
+  cursor: pointer;
 }

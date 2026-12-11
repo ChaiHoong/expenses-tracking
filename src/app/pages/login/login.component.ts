@@ -1,4 +1,7 @@
 import { Component } from "@angular/core";
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
+import { BaseForm } from "../../base/base-form";
+import { rules } from "../../base/validator";
 
 @Component({
     selector: 'app-login',
@@ -6,10 +9,24 @@ import { Component } from "@angular/core";
     styleUrl: './login.component.css',
     imports: [
         // DecimalPipe,
-        // FormsModule,
+        ReactiveFormsModule,
         // NgxCurrency
     ]
 })
-export class LoginComponent {
+export class LoginComponent extends BaseForm {
 
+    form = new FormGroup({
+        email: new FormControl('', rules([
+            [Validators.required, 'Email is required.'],
+            [Validators.email, 'Enter a valid email address.']
+        ])),
+        password: new FormControl('', rules([
+            [Validators.required, 'Enter your password.']
+        ])),
+        keepLoggedIn: new FormControl(false)
+    })
+
+    submit() {
+        console.log(this.form.getRawValue());
+    }
 }

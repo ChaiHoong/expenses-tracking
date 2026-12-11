@@ -15,16 +15,51 @@
         <div class="col-lg-6 d-flex flex-column justify-content-center p-5">
             <div class="login-form">
                 <span class="medium-text">Log in</span>
-                <p class="smaller-text">New here? 
-                    <a routerLink="/login" class="signup_link">Create an account</a>
+                <p class="smaller-text">
+                    New here? <a routerLink="/signup" class="general_link">Create an account</a>
                 </p>
-                <button class="google-btn w-100 d-flex align-items-center justify-content-center gap-1 mt-4 py-1">
-                    <img src="https://img.icons8.com/color/48/000000/google-logo.png" height="15"alt="Google Logo">
-                        <span class="smaller-text">Continue with Google</span>
+                <button
+                    class="login-btn fw-semibold w-100 d-flex align-items-center justify-content-center gap-1 mt-4 py-1">
+                    <img src="https://img.icons8.com/color/48/000000/google-logo.png" height="15" alt="Google Logo">
+                    <span class="smaller-text">Continue with Google</span>
                 </button>
-                <div class="text-center mt-3">
+                <div class="text-center mt-3 mb-2">
                     <span class="smaller-text text-muted">or with email</span>
                 </div>
+                <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold smaller-text">Email</label>
+                        <input type="email" id="email" class="form-control login-input brand-font"
+                            placeholder="you@example.com" autocomplete="email" formControlName="email" required>
+                        @if (form.controls.email.touched && form.controls.email.errors?.['message']; as error) {
+                        <small class="text-danger">{{ error }}</small>
+                        }
+                    </div>
+                    <div class="mb-3">
+                        <div class="password-row">
+                            <label for="password" class="form-label fw-semibold smaller-text">Password</label>
+                            <a href="#" class="smaller-text general_link">Forgot password?</a>
+                        </div>
+                        <input type="password" id="password" class="form-control login-input" placeholder="••••••••"
+                            autocomplete="currentpassword" formControlName="password" required>
+                        @if (form.controls.password.touched && form.controls.password.errors?.['message']; as error) {
+                        <small class="text-danger">{{ error }}</small>
+                        }
+                    </div>
+                    <label class="mb-3 d-flex align-items-center cursor-pointer">
+                        <input type="checkbox" class="logged-in-checkbox" formControlName="keepLoggedIn">
+                        <span class="smaller-text mx-2">Keep me logged in on this device
+                        </span>
+                    </label>
+                    <button type="submit"
+                        class="login-btn brand-color-background text-white fw-semibold w-100 d-flex align-items-center justify-content-center gap-1 mt-4 py-1">
+                        <span class="smaller-text">Log in</span>
+                    </button>
+                </form>
+                <p class="description-text text-center pt-4">By continuing you agree to our
+                    <a href="#" class="general_link">Terms</a> and
+                    <a href="#" class="general_link">Privacy Policy</a>.
+                </p>
                 <!-- <p class="smaller-text justify-content-center align-text-center">or with email</p> -->
             </div>
         </div>

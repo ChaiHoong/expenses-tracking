@@ -2,6 +2,9 @@
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--page-pad);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .home__header {
@@ -11,9 +14,7 @@
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.5rem;
-  /* padding-top: 1rem; */
   padding: 1rem 0 0 0;
-  /* border-top: 1px solid #000000; */
 }
 
 .logo {
@@ -116,10 +117,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 2rem;
-  /* padding-top: 1rem; */
+  margin-top: auto;
   padding: 1rem 0 0 0;
-  /* border-top: 1px solid #000000; */
 }
 
 .home__footer div {
@@ -160,13 +159,3 @@
     gap: 1.25rem;
   }
 }
-
-/* .home__footer p {
-  margin: 0;
-  align-items: flex-start;
-}
-
-.home__footer a {
-  margin: 0;
-  align-items: flex-end;
-} */
