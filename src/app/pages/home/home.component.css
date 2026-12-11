@@ -1,7 +1,7 @@
 .home {
-  max-width: 95vw;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--page-pad);
 }
 
 .home__header {

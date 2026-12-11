@@ -1,12 +1,32 @@
-<!-- <main class="home"> -->
 <main class="container-fluid px-0">
     <div class="row g-0 min-vh-100">
-        <div class="col-lg-6 brand-color-background d-none d-lg-block">
-
+        <div class="col-lg-6 brand-color-background d-none d-lg-flex flex-column px-5">
+            <header class="login__header">
+                <a href="#" class="logo">
+                    <img src="logo-full.png" alt="MoneyTrack logo" height="40">
+                </a>
+            </header>
+            <div class="flex-grow-1 d-flex flex-column justify-content-center px-2 text-white">
+                <span class="medium-text">Your month, sorted.</span>
+                <p class="small-text">Pick up where you left off — your imports, receipts and budgets are waiting.</p>
+            </div>
+            <p class="text-white description-text">Lorem ipsum</p>
         </div>
-        <div class="col-lg-6 d-flex align-items-center justify-content-center">
-            <!-- login form goes here -->
+        <div class="col-lg-6 d-flex flex-column justify-content-center p-5">
+            <div class="login-form">
+                <span class="medium-text">Log in</span>
+                <p class="smaller-text">New here? 
+                    <a routerLink="/login" class="signup_link">Create an account</a>
+                </p>
+                <button class="google-btn w-100 d-flex align-items-center justify-content-center gap-1 mt-4 py-1">
+                    <img src="https://img.icons8.com/color/48/000000/google-logo.png" height="15"alt="Google Logo">
+                        <span class="smaller-text">Continue with Google</span>
+                </button>
+                <div class="text-center mt-3">
+                    <span class="smaller-text text-muted">or with email</span>
+                </div>
+                <!-- <p class="smaller-text justify-content-center align-text-center">or with email</p> -->
+            </div>
         </div>
     </div>
 </main>
-<!-- </main> -->

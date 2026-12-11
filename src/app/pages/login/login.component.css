@@ -1,5 +1,30 @@
-.home {
-    max-width: 95vw;
-    margin: 0 auto;
-    padding: 0 1rem;
+.login__header {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  filter: brightness(0) invert(1);
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.signup_link {
+    color: #005b00;
+}
+
+.google-btn {
+    border: 0.2px solid black;
+    border-radius: 10px;
 }
