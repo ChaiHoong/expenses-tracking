@@ -8,5 +8,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'expeses-tracking-app';
+  title = 'expenses-tracking-app';
 }

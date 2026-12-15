@@ -1,0 +1,161 @@
+.home {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home__header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 1rem 0 0 0;
+}
+
+.logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.home__header div {
+  display: flex;
+  gap: 2rem;
+}
+
+.home__header div a {
+  text-decoration: none;
+  padding: 0px 10px 0px 10px;
+  align-self: center;
+}
+
+.home__header div a:last-child {
+  padding: 6px 10px 6px 10px;
+  color: white;
+  background-color: #005b00;
+  border: 1px thick black;
+  border-radius: 10px;
+}
+
+.main-contrast {
+  padding: 6px 10px 6px 10px;
+  background-color: #bdeffa;
+  border: 1px thick black;
+  border-radius: 10px;
+  max-width: fit-content;
+  color: #005b00;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.home__main div a {
+  text-decoration: none;
+  text-shadow: 100;
+  color: black;
+  align-self: center;
+}
+
+.main-button {
+  font-size: 1.2rem;
+}
+
+.main-contrast-button {
+  color: white !important;
+  background-color: #005b00;
+  border: 1px thick black;
+  border-radius: 10px;
+  max-width: fit-content;
+  padding: 10px 16px 10px 16px;
+}
+
+.stats-card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.progress-bar {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  font-size: small;
+}
+
+.main-statistics-description {
+  color: grey;
+  display: flex;
+  justify-content: space-between;
+}
+
+.main-statistics-categories {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.home-main-button-layout {
+  display: flex;
+  gap: 3rem;
+  padding-top: 1rem;
+}
+
+.home__main input {
+  border: none;
+  max-width: fit-content;
+}
+
+.home__footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 1rem 0 0 0;
+}
+
+.home__footer div {
+  display: flex;
+  gap: 2.75rem;
+}
+
+.home__footer div a {
+  text-decoration: none;
+}
+
+/* Keep link text on one line everywhere */
+.home__header div a,
+.home__footer div a {
+  white-space: nowrap;
+}
+
+/* Phone layout */
+@media (max-width: 600px) {
+  .home__header {
+    flex-wrap: wrap;
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .home__header div {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .home__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .home__footer div {
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+}
