@@ -6,6 +6,6 @@ namespace MoneyTrack.Api.Controllers
     [Route("[controller]")]
     public class SignupController : ControllerBase
     {
-
+        //[HttpGet(Name = "Signup")]
     }
 }
