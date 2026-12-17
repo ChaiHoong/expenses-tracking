@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
 @import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import "@angular/cdk/overlay-prebuilt.css";
 
 body {
     font-family: 'Figtree', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -40,15 +42,15 @@ input.brand-font::placeholder {
 }
 
 .normal-text {
-    font-size: clamp(0.9rem, 3vw, 1.8rem);
+    font-size: clamp(1.0rem, 3vw, 1.8rem);
 }
 
 .small-text {
-    font-size: clamp(0.6rem, 2vw, 1.2rem);
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
 }
 
 .smaller-text {
-    font-size: clamp(0.5rem, 1vw, 1rem);
+    font-size: clamp(0.8rem, 1vw, 1rem);
 }
 
 .description-text {

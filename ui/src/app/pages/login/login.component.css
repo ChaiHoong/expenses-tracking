@@ -10,7 +10,7 @@
   align-items: center;
 }
 
-.logo img {
+.logo-invert img {
   filter: brightness(0) invert(1);
 }
 
@@ -52,4 +52,28 @@
   height: 1.1rem;
   cursor: pointer;
   accent-color:#005b00;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .login-input {
+  padding-right: 4rem;          /* keep text from running under the button */
+}
+
+.reveal-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #005b00;
+  font-size: 0.875rem;
+}
+
+/* Hide Edge's built-in eye so users don't see two */
+input::-ms-reveal {
+  display: none;
 }

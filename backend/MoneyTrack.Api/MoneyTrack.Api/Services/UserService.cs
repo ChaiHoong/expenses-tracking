@@ -51,5 +51,36 @@ namespace MoneyTrack.Api.Services
 
             return new UserResponse { Id = user.Id, Email = user.Email, Name = user.Name };
         }
+
+        public async Task<LoginResponse?> LoginAsync(LoginRequest request)
+        {
+            var email = request.Email.Trim().ToLowerInvariant();
+            var user = await this._db.Users.FirstOrDefaultAsync(x => x.Email == email);
+            if (user is null)
+            {
+                return null; // no such email
+            }
+
+            var result = _hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
+            if (result == PasswordVerificationResult.Failed)
+            {
+                return null; // wrong password
+            }
+
+            if (result == PasswordVerificationResult.SuccessRehashNeeded)
+            {
+                user.PasswordHash = _hasher.HashPassword(user, request.Password);
+                await _db.SaveChangesAsync();
+            }
+
+            return new LoginResponse
+            {
+                Token = "",
+                User =
+                {
+                    Id = user.Id, Email = user.Email, Name = user.Name
+                }
+            };
+        }
     }
 }
