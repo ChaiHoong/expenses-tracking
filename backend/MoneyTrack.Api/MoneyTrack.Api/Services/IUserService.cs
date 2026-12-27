@@ -8,6 +8,8 @@ namespace MoneyTrack.Api.Services
         /// <summary>Returns null if the email is already registered.</summary>
         Task<UserResponse?> SignupAsync(SignupRequest request);
 
-        Task<LoginResponse?> LoginAsync(LoginRequest request);
+        Task<AuthenticatedSession?> LoginAsync(LoginRequest request);
+        Task<AuthenticatedSession?> RefreshAsync(string refreshToken);
+        Task RevokeRefreshTokenAsync(string refreshToken);
     }
 }

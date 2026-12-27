@@ -8,5 +8,6 @@
         public string Name { get; set; } = "";
         public DateTime CreationTime { get; set; }
         public List<Expense> Expenses { get; set; } = new();
+        public List<RefreshToken> RefreshTokens { get; set; } = new();
     }
 }

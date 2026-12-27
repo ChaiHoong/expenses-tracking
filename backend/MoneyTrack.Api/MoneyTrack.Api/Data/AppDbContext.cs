@@ -12,6 +12,7 @@ namespace MoneyTrack.Api.Data
 
         public DbSet<User> Users { get; set; }
         public DbSet<Expense> Expenses { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -25,6 +26,9 @@ namespace MoneyTrack.Api.Data
                 .Property(e => e.Amount)
                 .HasPrecision(18, 2);
 
+            modelBuilder.Entity<RefreshToken>()
+                .HasIndex(token => token.TokenHash)
+                .IsUnique();
         }
     }
 }

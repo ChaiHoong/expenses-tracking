@@ -9,6 +9,6 @@
         public decimal Amount { get; set; }
 
         public int UserId { get; set; }
-        public User User { get; set; } = new();
+        public User User { get; set; } = null!;
     }
 }

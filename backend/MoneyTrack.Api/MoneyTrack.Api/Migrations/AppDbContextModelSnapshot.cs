@@ -54,6 +54,37 @@ namespace MoneyTrack.Api.Migrations
                     b.ToTable("Expenses");
                 });
 
+            modelBuilder.Entity("MoneyTrack.Api.Models.Entities.RefreshToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsPersistent")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("MoneyTrack.Api.Models.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -96,9 +127,22 @@ namespace MoneyTrack.Api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("MoneyTrack.Api.Models.Entities.RefreshToken", b =>
+                {
+                    b.HasOne("MoneyTrack.Api.Models.Entities.User", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("MoneyTrack.Api.Models.Entities.User", b =>
                 {
                     b.Navigation("Expenses");
+
+                    b.Navigation("RefreshTokens");
                 });
 #pragma warning restore 612, 618
         }
