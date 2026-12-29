@@ -7,7 +7,7 @@ import { HttpErrorResponse } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { environment } from "../../../../../environments/environment";
-import { ApiService, SignupDetails } from "../../../core/auth/api.service";
+import { ApiService, SignupDetails } from "../../../core/services/api.service";
 
 @Component({
     selector: 'app-signup',

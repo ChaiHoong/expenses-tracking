@@ -6,8 +6,8 @@ import { Router, RouterLink } from "@angular/router";
 import { environment } from "../../../../../environments/environment";
 import { firstValueFrom } from "rxjs";
 import { HttpErrorResponse } from "@angular/common/http";
-import { AuthService } from "../../../core/services/auth.service";
-import { ApiService, LoginDetails } from "../../../core/auth/api.service";
+import { ApiService, LoginDetails } from "../../../core/services/api.service";
+import { AuthService } from "../../../core/auth/auth.service";
 
 @Component({
     selector: 'app-login',
