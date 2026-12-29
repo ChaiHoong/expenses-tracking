@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn } from "@angular/common/http";
 import { inject } from "@angular/core";
 import { AuthService } from "./auth.service";
-import { environment } from "../../../environments/environment";
+import { environment } from "../../../../environments/environment";
 import { catchError, switchMap, throwError } from "rxjs";
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {

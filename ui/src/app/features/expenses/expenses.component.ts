@@ -6,10 +6,10 @@ import { RouterLink } from "@angular/router";
     templateUrl:'./expenses.component.html',
     styleUrl:'./expenses.component.css',
     imports:[
-
+        RouterLink
     ]
 })
 
 export class ExpensesComponent {
-    private router = inject(RouterLink);
+    // private router = inject(RouterLink);
 }

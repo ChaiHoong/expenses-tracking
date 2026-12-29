@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
-import { BaseForm } from "../../base/base-form";
-import { rules } from "../../base/validator";
+import { BaseForm } from "../../../shared/forms/base-form";
+import { rules } from "../../../shared/forms/validator";
 
 @Component({
     selector: 'app-reset-password',

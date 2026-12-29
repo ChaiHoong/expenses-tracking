@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { ApiService } from "./api.service";
+import { ApiService } from '../auth/api.service';
 import { finalize, firstValueFrom, map, Observable, shareReplay } from "rxjs";
 
 @Injectable({providedIn: 'root' })

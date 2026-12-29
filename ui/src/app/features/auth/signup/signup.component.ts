@@ -1,13 +1,13 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
-import { BaseForm } from "../../base/base-form";
-import { rules } from "../../base/validator";
+import { BaseForm } from "../../../shared/forms/base-form";
+import { rules } from "../../../shared/forms/validator";
 import { Router, RouterLink } from "@angular/router";
-import { ApiService, SignupDetails } from "../../services/api.service";
 import { HttpErrorResponse } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { environment } from "../../../../environments/environment";
+import { environment } from "../../../../../environments/environment";
+import { ApiService, SignupDetails } from "../../../core/auth/api.service";
 
 @Component({
     selector: 'app-signup',
