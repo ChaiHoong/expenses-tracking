@@ -7,6 +7,7 @@ import { environment } from "../../../../environments/environment";
 import { firstValueFrom } from "rxjs";
 import { ApiService, LoginDetails } from "../../services/api.service";
 import { HttpErrorResponse } from "@angular/common/http";
+import { AuthService } from "../../services/auth.service";
 
 @Component({
     selector: 'app-login',
@@ -21,6 +22,7 @@ import { HttpErrorResponse } from "@angular/common/http";
 export class LoginComponent extends BaseForm implements OnInit {
     private api = inject(ApiService);
     private router = inject(Router);
+    private auth = inject(AuthService);
     readonly enableThirdPartyAuth = environment.enableThirdPartyAuth;
     errorMessage: string = "";
     ngOnInit(): void {
@@ -35,15 +37,16 @@ export class LoginComponent extends BaseForm implements OnInit {
         password: new FormControl('', rules([
             [Validators.required, 'Enter your password.']
         ])),
-        keepLoggedIn: new FormControl(false)
+        keepLoggedIn: new FormControl(false, { nonNullable: true })
     })
 
     async submit(value: LoginDetails) {
         this.errorMessage = '';
         // console.log(this.form.getRawValue());
         try {
-            await firstValueFrom(this.api.sendLogin(value));
-            this.router.navigate(['/']);
+            const response = await firstValueFrom(this.api.sendLogin(value));
+            this.auth.setAccessToken(response.token);
+            this.router.navigate(['expenses']);
         }
         catch (err){
             //401 wrong credentials for login.

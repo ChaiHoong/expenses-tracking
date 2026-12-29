@@ -19,7 +19,7 @@ export interface SignupDetails {
 export interface LoginDetails {
   email: string;
   password: string;
-  // keepLoggedIn: boolean;
+  keepLoggedIn: boolean;
 }
 export interface UserResponse {
   id: number;
@@ -47,6 +47,20 @@ export class ApiService {
   }
 
   sendLogin(payload: LoginDetails): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.baseUrl}/login`, payload)
+    return this.http.post<LoginResponse>(`${this.baseUrl}/login`, payload,
+      {withCredentials: true}
+    )
+  }
+
+  refreshSession(): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.baseUrl}/refresh`, {},
+      {withCredentials: true}
+    )
+  }
+
+  logout(): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/login/logout`, {},
+      {withCredentials: true}
+    )
   }
 }

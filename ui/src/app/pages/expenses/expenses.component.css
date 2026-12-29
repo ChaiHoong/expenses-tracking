@@ -1,0 +1,11 @@
+.login__header {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
